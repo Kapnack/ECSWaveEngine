@@ -111,4 +111,14 @@ namespace WaveEngine
 		pair<unsigned int, type_index> pairToInsert = pair<unsigned int, type_index>(entity, typeIndex);
 		componentsToRemovePerEntity.insert(pairToInsert);
 	}
+
+	IStorage& ComponentRegistry::GetComponentStorage(type_index typeIndex)
+	{
+		return *static_cast<IStorage*>(storages.at(typeIndex));
+	}
+
+	Component& ComponentRegistry::GetComponent(unsigned int entity, type_index typeIndex)
+	{
+		return GetComponentStorage(typeIndex).GetBase(entity);
+	}
 }

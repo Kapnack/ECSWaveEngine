@@ -71,10 +71,10 @@ namespace WaveEngine
 		ServiceProvider::Instance().Register(new ModelImporter());
 #pragma endregion
 
-		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateOrGetComponentStorage<MeshID>();
-		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateOrGetComponentStorage<ECSTransform>();
-		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateOrGetComponentStorage<BoundingBoxComp>();
-		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateOrGetComponentStorage<OrientedBoundingBoxComp>();
+		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<MeshID>();
+		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<ECSTransform>();
+		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<BoundingBoxComp>();
+		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<OrientedBoundingBoxComp>();
 
 		GetWindow()->Init();
 		GetRenderer()->Init();

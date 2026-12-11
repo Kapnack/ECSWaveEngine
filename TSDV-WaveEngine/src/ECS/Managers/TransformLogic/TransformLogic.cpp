@@ -31,7 +31,7 @@ namespace WaveEngine
 	void TransformLogic::Update()
 	{
 		vector<ECSTransform>& transformComponents =
-			GetComponentRegistry()->CreateOrGetComponentStorage<ECSTransform>().GetComponents();
+			GetComponentRegistry()->CreateGetComponentStorage<ECSTransform>().GetComponents();
 
 		for (ECSTransform& transform : transformComponents)
 		{

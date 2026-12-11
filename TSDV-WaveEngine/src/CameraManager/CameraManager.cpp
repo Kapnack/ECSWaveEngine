@@ -16,7 +16,7 @@ namespace WaveEngine
 {
 	ComponentContainer<Camera>& CameraManager::GetCameraContainer() const
 	{
-		return ServiceProvider::Instance().Get<ComponentRegistry>()->CreateOrGetComponentStorage<Camera>();
+		return ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<Camera>();
 	}
 
 	EventSystem* CameraManager::GetEventSystem() const

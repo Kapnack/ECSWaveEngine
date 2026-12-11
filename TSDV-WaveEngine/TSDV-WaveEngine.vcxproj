@@ -168,6 +168,7 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
     <ClCompile Include="src\ECS\Managers\WaveBehaviourLogic\WaveBehaviourLogic.h" />
     <ClCompile Include="src\ECS\RigidBody\RigidBody.cpp" />
     <ClCompile Include="src\ECS\RigidBody\RigidBodyLogic.cpp" />
+    <ClCompile Include="src\ECS\System\WaveSystem.cpp" />
     <ClCompile Include="src\ECS\WaveBehaviour\WaveBehaviour.cpp" />
     <ClCompile Include="src\ECS\WaveObject\Events\ObjectBecameChildEvent.cpp" />
     <ClCompile Include="src\ECS\WaveObject\Events\ObjectBecameParentEvent.cpp" />
@@ -217,6 +218,7 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
   <ItemGroup>
     <ClInclude Include="src\ECS\BoundingBoxComp\BoundingBoxComp.h" />
     <ClInclude Include="src\ECS\OrientedBoundingBoxComp\OrientedBoundingBoxComp.h" />
+    <ClInclude Include="src\ECS\System\WaveSystem.h" />
     <ClInclude Include="src\ECS\WaveObject\Events\ObjectBecameChildEvent.h" />
     <ClInclude Include="src\ECS\WaveObject\Events\ObjectBecameParentEvent.h" />
     <ClInclude Include="src\ECS\WaveObject\Events\ObjectChangeName.h" />
@@ -291,6 +293,7 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
   <ItemGroup>
     <None Include="cpp.hint" />
     <None Include="src\ECS\Component\TypeComponent.h" />
+    <None Include="src\ECS\CompontRegistry\ComponentRegistry.tpp" />
     <None Include="src\ECS\WaveObject\WaveObject.tpp" />
     <None Include="src\Engine\Engine.tpp" />
     <None Include="src\Material\Material.tpp" />

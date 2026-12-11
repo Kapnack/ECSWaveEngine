@@ -183,6 +183,9 @@
     <ClCompile Include="src\ECS\WaveBehaviour\WaveBehaviour.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+    <ClCompile Include="src\ECS\System\WaveSystem.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Window\Window.h">
@@ -401,6 +404,9 @@
     <ClInclude Include="src\ECS\WaveObject\ObjectNameSearch.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="src\ECS\System\WaveSystem.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
@@ -409,5 +415,6 @@
     <None Include="src\ECS\WaveObject\WaveObject.tpp" />
     <None Include="src\Material\Material.tpp" />
     <None Include="src\Material\MaterialManager.tpp" />
+    <None Include="src\ECS\CompontRegistry\ComponentRegistry.tpp" />
   </ItemGroup>
 </Project>

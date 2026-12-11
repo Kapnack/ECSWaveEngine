@@ -15,7 +15,7 @@ namespace WaveEngine
 {
 	ComponentContainer<RigidBody>& RigidBodyLogic::GetRigidBodyContainer()
 	{
-		return ServiceProvider::Instance().Get<ComponentRegistry>()->CreateOrGetComponentStorage<RigidBody>();
+		return ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<RigidBody>();
 	}
 
 	void RigidBodyLogic::Update(float deltaTime)

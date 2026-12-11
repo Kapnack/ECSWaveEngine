@@ -40,53 +40,19 @@ namespace WaveEngine
 		void Update();
 
 		template<TypeComponent... T>
-		tuple<T&...> AddComponents(unsigned int entity)
-		{
-			return tuple<T&...>{AddComponent<T>(entity)...};
-		}
+		tuple<T&...> AddComponents(unsigned int entity);
 
 		template<TypeComponent T>
-		T& AddComponent(unsigned int entity)
-		{
-			type_index typeIndex = typeid(T);
-
-			if constexpr (is_base_of_v<WaveBehaviour, T>)
-			{
-				waveBehavioursByEntityID[entity].push_back(typeIndex);
-				entitiesPerComponents[typeid(WaveBehaviour)].insert(entity);
-
-				if (find(waveBehavioursType.begin(), waveBehavioursType.end(), typeIndex) == waveBehavioursType.end())
-					waveBehavioursType.push_back(typeIndex);
-			}
-
-			componentsPerEntity[entity].insert(typeIndex);
-			entitiesPerComponents[typeIndex].insert(entity);
-
-			if (!storages.contains(typeIndex))
-				storages[typeIndex] = new ComponentContainer<T>();
-
-			static_cast<ComponentContainer<T>*>(storages.at(typeIndex))->Add(entity);
-
-			return static_cast<ComponentContainer<T>*>(storages.at(typeIndex))->Get(entity);
-		}
+		T& AddComponent(unsigned int entity);
 
 		template<TypeComponent T>
-		bool HasStorage()
-		{
-			return storages.find(typeid(T)) != storages.end();
-		}
+		bool HasStorage();
 
 		template<TypeComponent T>
-		bool Has(unsigned int entity)
-		{
-			return GetComponentStorage<T>().Has(entity);
-		}
+		bool Has(unsigned int entity);
 
 		template<TypeComponent T>
-		T& Get(unsigned int entity)
-		{
-			return GetComponentStorage<T>().Get(entity);
-		}
+		T& Get(unsigned int entity);
 
 		vector<WaveBehaviour*> GetBehaviours();
 
@@ -95,82 +61,45 @@ namespace WaveEngine
 		void RemoveAllComponents(unsigned int entity);
 
 		template<TypeComponent T>
-		bool TryGet(unsigned int entity, T*& component)
-		{
-			return GetComponentStorage<T>().TryGet(entity, component);
-		}
+		bool TryGet(unsigned int entity, T*& component);
 
 		template<TypeComponent T>
-		T* TryGet(unsigned int entity)
-		{
-			return GetComponentStorage<T>().TryGet(entity);
-		}
+		T* TryGet(unsigned int entity);
 
 		vector<Component*> GetAll(type_index typeIndex);
 
 		template<TypeComponent T>
-		void RemoveComponentImmediate(unsigned int entity)
-		{
-			RemoveComponentImmediate(entity, typeid(T));
-		}
+		void RemoveComponentImmediate(unsigned int entity);
 
 		void RemoveComponentImmediate(unsigned int entity, type_index typeIndex);
 
 		template<TypeComponent T>
-		void RemoveComponent(unsigned int entity)
-		{
-			RemoveComponent(entity, typeid(T));
-		}
+		void RemoveComponent(unsigned int entity);
 
 		void RemoveComponent(unsigned int entity, type_index typeIndex);
 
 		template<TypeComponent T>
-		ComponentContainer<T>& GetComponentStorage()
-		{
-			return static_cast<ComponentContainer<T>&>(GetComponentStorage(typeid(T)));
-		}
+		ComponentContainer<T>& GetComponentStorage();
 
-		IStorage& GetComponentStorage(type_index typeIndex)
-		{
-			return *static_cast<IStorage*>(storages.at(typeIndex));
-		}
+		IStorage& GetComponentStorage(type_index typeIndex);
 
 		template<TypeComponent T>
-		ComponentContainer<T>& CreateOrGetComponentStorage()
-		{
-			type_index typeIndex = typeid(T);
-
-			if (!storages.contains(typeIndex))
-			{
-				ComponentContainer<T>* newStorage = new ComponentContainer<T>();
-				storages[typeIndex] = newStorage;
-
-				return *newStorage;
-			}
-
-			return *static_cast<ComponentContainer<T>*>(storages.at(typeid(T)));
-		}
+		ComponentContainer<T>& CreateGetComponentStorage();
 
 		template<TypeComponent T>
-		ComponentContainer<T>* TryGetComponentStorage()
-		{
-			type_index typeIndex = typeid(T);
-
-			if (!storages.contains(typeIndex))
-				return nullptr;
-
-			return static_cast<ComponentContainer<T>*>(storages.at(typeIndex));
-		}
+		void CreateComponentStorage();
 
 		template<TypeComponent T>
-		T& GetComponent(unsigned int entity)
-		{
-			return GetComponentStorage<T>().Get(entity);
-		}
+		ComponentContainer<T>* TryGetComponentStorage();
 
-		Component& GetComponent(unsigned int entity, type_index typeIndex)
-		{
-			return GetComponentStorage(typeIndex).GetBase(entity);
-		}
+		template<TypeComponent T>
+		bool TryGetComponentStorage(ComponentContainer<T>*& componentStorage);
+
+		template<TypeComponent T>
+		T& GetComponent(unsigned int entity);
+
+		Component& GetComponent(unsigned int entity, type_index typeIndex);
 	};
 }
+
+#include "ComponentRegistry.tpp"
