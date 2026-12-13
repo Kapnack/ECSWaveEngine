@@ -186,6 +186,15 @@
     <ClCompile Include="src\ECS\System\WaveSystem.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+    <ClCompile Include="src\ECS\System\SystemFactory\WaveSystemFactory.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ECS\System\SystemRegistry\WaveSystemRegistry.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ECS\System\SystemExecution\WaveSystemExecution.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Window\Window.h">
@@ -407,6 +416,15 @@
     <ClInclude Include="src\ECS\System\WaveSystem.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+    <ClInclude Include="src\ECS\System\SystemFactory\WaveSystemFactory.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ECS\System\SystemRegistry\WaveSystemRegistry.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ECS\System\SystemExecution\WaveSystemExecution.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
@@ -416,5 +434,7 @@
     <None Include="src\Material\Material.tpp" />
     <None Include="src\Material\MaterialManager.tpp" />
     <None Include="src\ECS\CompontRegistry\ComponentRegistry.tpp" />
+    <None Include="src\ECS\System\SystemFactory\WaveSystemFactory.tpp" />
+    <None Include="src\ECS\System\SystemRegistry\WaveSystemRegistry.tpp" />
   </ItemGroup>
 </Project>
