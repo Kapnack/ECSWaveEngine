@@ -7,13 +7,16 @@
 #include "Input/Input.h"
 #include "WaveManager.h"
 #include "Window/Window.h"
+#include "ECS/Mesh/MeshID.h"
 #include "TestingBehaviour.h"
 #include "Renderer/Renderer.h"
 #include "WaveRandom/WaveRandom.h"
 #include "FileReader/FileReader.h"
 #include "EventSystem/EventSystem.h"
+#include "WaveMath/Vector3/Vector3.h"
 #include "Material/MaterialFactory.h"
 #include "Material/MaterialManager.h"
+#include "ECS/Transform/ECSTransform.h"
 #include "ModelImporter/ModelImporter.h"
 #include "CameraManager/CameraManager.h"
 #include "Mesh/MeshManager/MeshManager.h"
@@ -23,13 +26,12 @@
 #include "TextureImporter/TextureImporter.h"
 #include "ECS/WaveObject/WaveObjectFactory.h"
 #include "ECS/WaveObject/WaveObjectRegistry.h"
+#include "ECS/BoundingBoxComp/BoundingBoxComp.h"
 #include "ECS/CompontRegistry/ComponentRegistry.h"
+#include "ECS/System/SystemFactory/WaveSystemFactory.h"
+#include "ECS/System/SystemRegistry/WaveSystemRegistry.h"
+#include "ECS/OrientedBoundingBoxComp/OrientedBoundingBoxComp.h"
 #include "ECS/Managers/BinarySpacePartition/BinarySpacePartition.h"
-#include <ECS/BoundingBoxComp/BoundingBoxComp.h>
-#include <ECS/OrientedBoundingBoxComp/OrientedBoundingBoxComp.h>
-#include <ECS/Transform/ECSTransform.h>
-#include <ECS/Mesh/MeshID.h>
-#include <WaveMath/Vector3/Vector3.h>
 
 namespace WaveEngine
 {
@@ -69,6 +71,8 @@ namespace WaveEngine
 		ServiceProvider::Instance().Register(new BinarySpacePartition());
 		ServiceProvider::Instance().Register(new WaveRandom());
 		ServiceProvider::Instance().Register(new ModelImporter());
+		ServiceProvider::Instance().Register(new WaveSystemFactory());
+		ServiceProvider::Instance().Register(new WaveSystemRegistry());
 #pragma endregion
 
 		ServiceProvider::Instance().Get<ComponentRegistry>()->CreateGetComponentStorage<MeshID>();
@@ -202,6 +206,8 @@ namespace WaveEngine
 		GetCameraManager()->Update();
 
 		meshLogic.Update();
+
+		waveSystemExecution.Update();
 
 		rigidBodyLogic.Update(GetDeltaTime());
 

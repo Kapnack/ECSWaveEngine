@@ -26,6 +26,7 @@
 #include "ECS/WaveObject/WaveObjectRegistry.h"
 #include "ECS/CompontRegistry/ComponentRegistry.h"
 #include "ECS/Managers/TransformLogic/TransformLogic.h"
+#include "ECS/System/SystemExecution/WaveSystemExecution.h"
 #include "ECS/Managers/WaveBehaviourLogic/WaveBehaviourLogic.h"
 #include "ECS/Managers/BinarySpacePartition/BinarySpacePartition.h"
 
@@ -58,7 +59,7 @@ namespace WaveEngine
 		MeshLogic meshLogic;
 		RigidBodyLogic rigidBodyLogic;
 		WaveBehaviourLogic waveBehaviourLogic;
-
+		WaveSystemExecution waveSystemExecution;
 		ImGuiClass imGui;
 
 	protected:
