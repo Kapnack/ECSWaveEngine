@@ -337,9 +337,9 @@ namespace WaveEngine
 		return ServiceProvider::Instance().Get<MaterialFactory>();
 	}
 
-	MaterialManager* ModelImporter::GetMaterialManager()
+	MaterialRegistry* ModelImporter::GetMaterialRegistry()
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>();
+		return ServiceProvider::Instance().Get<MaterialRegistry>();
 	}
 
 	FileReader* ModelImporter::GetFileReader()

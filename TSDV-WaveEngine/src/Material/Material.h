@@ -19,7 +19,7 @@ namespace WaveEngine
 {
 	class EntitiesImGui;
 	class MaterialsImGui;
-	class MaterialManager;
+	class MaterialRegistry;
 	class MaterialFactory;
 	class WaveMaterialBehaviour;
 
@@ -59,7 +59,7 @@ namespace WaveEngine
 
 		friend class EntitiesImGui;
 		friend class MaterialsImGui;
-		friend class MaterialManager;
+		friend class MaterialRegistry;
 		friend class MaterialFactory;
 
 	public:

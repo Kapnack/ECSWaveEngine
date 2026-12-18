@@ -15,7 +15,7 @@
 #include "EventSystem/EventSystem.h"
 #include "WaveMath/Vector3/Vector3.h"
 #include "Material/MaterialFactory.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "ECS/Transform/ECSTransform.h"
 #include "ModelImporter/ModelImporter.h"
 #include "CameraManager/CameraManager.h"
@@ -60,7 +60,7 @@ namespace WaveEngine
 		ServiceProvider::Instance().Register(new FileReader());
 		ServiceProvider::Instance().Register(new MeshFactory());
 		ServiceProvider::Instance().Register(new MeshManager());
-		ServiceProvider::Instance().Register(new MaterialManager());
+		ServiceProvider::Instance().Register(new MaterialRegistry());
 		ServiceProvider::Instance().Register(new MaterialFactory());
 		ServiceProvider::Instance().Register(new TextureManager());
 		ServiceProvider::Instance().Register(new TextureImporter());
@@ -211,7 +211,7 @@ namespace WaveEngine
 
 		rigidBodyLogic.Update(GetDeltaTime());
 
-		GetMaterialManager()->UpdateMaterials();
+		GetMaterialRegistry()->UpdateMaterials();
 		drawLogic.Update();
 
 		imGui.Update();
@@ -219,7 +219,7 @@ namespace WaveEngine
 		waveBehaviourLogic.LateUpdate();
 
 		GetComponentRegistry()->Update();
-		GetMaterialManager()->Update();
+		GetMaterialRegistry()->Update();
 		GetWaveObjectRegistry()->Update();
 		GetTextureManager()->Update();
 		GetMeshManager()->Update();
@@ -263,9 +263,9 @@ namespace WaveEngine
 		return ServiceProvider::Instance().Get<Window>();
 	}
 
-	MaterialManager* Engine::GetMaterialManager() const
+	MaterialRegistry* Engine::GetMaterialRegistry() const
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>();
+		return ServiceProvider::Instance().Get<MaterialRegistry>();
 	}
 
 	MaterialFactory* Engine::GetMaterialFactory() const

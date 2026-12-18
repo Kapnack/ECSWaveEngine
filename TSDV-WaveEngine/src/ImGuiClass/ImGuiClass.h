@@ -3,7 +3,7 @@
 #include "Input/Input.h"
 #include "Window/Window.h"
 #include "Material/Color/Color.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "WaveMath/Vector3/Vector3.h"
 #include "ECS/WaveObject/WaveObjectRegistry.h"
 
@@ -34,7 +34,7 @@ namespace WaveEngine
 		~ImGuiClass();
 
 		WaveObjectRegistry* GetWaveObjectRegistry();
-		MaterialManager* GetMaterialManager();
+		MaterialRegistry* GetMaterialRegistry();
 
 		friend class Engine;
 		friend class ServiceProvider;

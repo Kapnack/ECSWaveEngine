@@ -7,7 +7,7 @@
 #include "Material/Material.h"
 #include "ECS/Component/Component.h"
 #include "TextureImporter/Texture.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "ECS/WaveObject/WaveObject.h"
 #include "ModelImporter/ModelImporter.h"
 #include "Mesh/MeshManager/MeshManager.h"
@@ -86,7 +86,7 @@ namespace WaveEngine
 
 	void WObject::Destroy(Material& material)
 	{
-		ServiceProvider::Instance().Get<MaterialManager>()->Destroy(material);
+		ServiceProvider::Instance().Get<MaterialRegistry>()->Destroy(material);
 	}
 
 	void WObject::Destroy(Texture& texture)
@@ -101,7 +101,7 @@ namespace WaveEngine
 
 	void WObject::Destroy(WaveMaterialBehaviour& waveMaterialBehaviour)
 	{
-		ServiceProvider::Instance().Get<MaterialManager>()->Destroy(waveMaterialBehaviour);
+		ServiceProvider::Instance().Get<MaterialRegistry>()->Destroy(waveMaterialBehaviour);
 	}
 
 	void WObject::DestroyImmediate(WObject& wObject)
@@ -132,7 +132,7 @@ namespace WaveEngine
 
 	void WObject::DestroyImmediate(Material& material)
 	{
-		ServiceProvider::Instance().Get<MaterialManager>()->DestroyImmediate(material);
+		ServiceProvider::Instance().Get<MaterialRegistry>()->DestroyImmediate(material);
 	}
 
 	void WObject::DestroyImmediate(Texture& texture)
@@ -147,7 +147,7 @@ namespace WaveEngine
 
 	void WObject::DestroyImmediate(WaveMaterialBehaviour& waveMaterialBehaviour)
 	{
-		ServiceProvider::Instance().Get<MaterialManager>()->DestroyImmediate(waveMaterialBehaviour);
+		ServiceProvider::Instance().Get<MaterialRegistry>()->DestroyImmediate(waveMaterialBehaviour);
 	}
 
 	void WObject::operator=(const WObject& wObject)

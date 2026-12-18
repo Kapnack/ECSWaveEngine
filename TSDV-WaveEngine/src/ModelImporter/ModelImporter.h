@@ -11,7 +11,7 @@
 #include "FileReader/FileReader.h"
 #include "ServiceProvider/Service.h"
 #include "Material/MaterialFactory.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "ECS/Transform/ECSTransform.h"
 #include "Mesh/MeshFactory/MeshFactory.h"
 #include "Mesh/MeshManager/MeshManager.h"
@@ -39,7 +39,7 @@ namespace WaveEngine
 		TextureImporter* GetTextureImporter();
 		FileReader* GetFileReader();
 		MaterialFactory* GetMaterialFactory();
-		MaterialManager* GetMaterialManager();
+		MaterialRegistry* GetMaterialRegistry();
 		TextureManager* GetTextureManager();
 		WaveObjectRegistry* GetWaveObjectRegistry();
 		WaveObjectFactory* GetWaveObjectFactory();

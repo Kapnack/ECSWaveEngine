@@ -20,7 +20,11 @@ namespace WaveEngine
 		template<TypeComponent T>
 		friend class ComponentContainer;
 
+		unsigned int ownerID = WObject::NULL_OBJECT;
 		bool isActive = true;
+
+		void SetOwnerID(unsigned int ownerID);
+
 		virtual void Copy(const Component& component);
 
 	public:

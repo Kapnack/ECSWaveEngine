@@ -10,7 +10,7 @@
 
 
 #include "Color/Color.h"
-#include "MaterialManager.h"
+#include "MaterialRegistry.h"
 #include "ECS/WObject/WObject.h"
 #include "Material/MaterialFactory.h"
 #include "ServiceProvider/ServiceProvider.h"
@@ -40,12 +40,12 @@ namespace WaveEngine
 
 	WaveMaterialBehaviour* Material::GetBehaviour() const
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>()->GetMaterialBehaviour(GetID());
+		return ServiceProvider::Instance().Get<MaterialRegistry>()->GetMaterialBehaviour(GetID());
 	}
 
 	bool Material::TryGetBehaviour(WaveMaterialBehaviour*& waveMaterialBehaviour) const
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>()->TryGetMaterialBehaviour(GetID(), waveMaterialBehaviour);
+		return ServiceProvider::Instance().Get<MaterialRegistry>()->TryGetMaterialBehaviour(GetID(), waveMaterialBehaviour);
 	}
 
 	const string& Material::GetName() const

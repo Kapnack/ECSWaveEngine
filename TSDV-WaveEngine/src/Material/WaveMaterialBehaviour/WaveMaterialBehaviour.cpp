@@ -3,7 +3,7 @@
 #include "Material/Material.h"
 #include "ECS/Camera/Camera.h"
 #include "ECS/WObject/WObject.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "ECS/WaveObject/WaveObject.h"
 #include "ServiceProvider/ServiceProvider.h"
 #include "ECS/WaveObject/WaveObjectRegistry.h"
@@ -49,7 +49,7 @@ namespace WaveEngine
 
 	Material& WaveMaterialBehaviour::GetMaterial() const
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>()->GetMaterial(currentWaveObjectID);
+		return ServiceProvider::Instance().Get<MaterialRegistry>()->GetMaterial(currentWaveObjectID);
 	}
 
 	void WaveMaterialBehaviour::Init()

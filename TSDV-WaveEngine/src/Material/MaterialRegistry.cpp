@@ -1,4 +1,4 @@
-#include "MaterialManager.h"
+#include "MaterialRegistry.h"
 
 #include <utility>
 #include <GL/glew.h>
@@ -13,11 +13,11 @@
 
 namespace WaveEngine
 {
-	MaterialManager::MaterialManager()
+	MaterialRegistry::MaterialRegistry()
 	{
 	}
 
-	MaterialManager::~MaterialManager()
+	MaterialRegistry::~MaterialRegistry()
 	{
 		for (unordered_map<unsigned int, Material*>::iterator it = materials.begin(); it != materials.end(); ++it)
 			delete it->second;
@@ -29,7 +29,7 @@ namespace WaveEngine
 		materialsBehaviours.clear();
 	}
 
-	unsigned int MaterialManager::GetMaterial(const string_view name)
+	unsigned int MaterialRegistry::GetMaterial(const string_view name)
 	{
 		if (!materialsIDByName.contains(name.data()))
 			return WObject::NULL_OBJECT;
@@ -37,35 +37,35 @@ namespace WaveEngine
 		return materialsIDByName[name.data()];
 	}
 
-	void MaterialManager::Destroy(Material& material)
+	void MaterialRegistry::Destroy(Material& material)
 	{
 		Destroy(material.ID);
 	}
 
-	void MaterialManager::Destroy(unsigned int ID)
+	void MaterialRegistry::Destroy(unsigned int ID)
 	{
 		materialsToDestroy.insert(ID);
 	}
 
-	void MaterialManager::SaveMaterial(Material*& material)
+	void MaterialRegistry::SaveMaterial(Material*& material)
 	{
 		materials[material->GetID()] = material;
 		materialsIDByName[material->GetName()] = material->GetID();
 	}
 
-	void MaterialManager::DestroyMaterialBehaviour(unsigned int materialID)
+	void MaterialRegistry::DestroyMaterialBehaviour(unsigned int materialID)
 	{
 		delete materialsBehaviours[materialID];
 		materialsBehaviours.erase(materialID);
 	}
 
-	void MaterialManager::UpdateMaterials()
+	void MaterialRegistry::UpdateMaterials()
 	{
 		for (unordered_map<unsigned int, WaveMaterialBehaviour*>::iterator it = materialsBehaviours.begin(); it != materialsBehaviours.end(); ++it)
 			it->second->Update();
 	}
 
-	void MaterialManager::Update()
+	void MaterialRegistry::Update()
 	{
 		for (unsigned int waveMaterialBehaviourID : waveMaterialBehaviourToDestroy)
 			DestroyImmediateBehaviour(waveMaterialBehaviourID);
@@ -77,17 +77,17 @@ namespace WaveEngine
 		materialsToDestroy.clear();
 	}
 
-	Material& MaterialManager::GetMaterial(const unsigned int id)
+	Material& MaterialRegistry::GetMaterial(const unsigned int id)
 	{
 		return *materials.at(id);
 	}
 
-	WaveMaterialBehaviour* MaterialManager::GetMaterialBehaviour(const unsigned int id)
+	WaveMaterialBehaviour* MaterialRegistry::GetMaterialBehaviour(const unsigned int id)
 	{
 		return materialsBehaviours.at(id);
 	}
 
-	bool MaterialManager::TryGetMaterialBehaviour(const unsigned int id, WaveMaterialBehaviour*& waveMaterialBehaviour)
+	bool MaterialRegistry::TryGetMaterialBehaviour(const unsigned int id, WaveMaterialBehaviour*& waveMaterialBehaviour)
 	{
 		waveMaterialBehaviour = nullptr;
 
@@ -99,17 +99,17 @@ namespace WaveEngine
 		return true;
 	}
 
-	unordered_map<unsigned int, Material*>& MaterialManager::GetMaterials()
+	unordered_map<unsigned int, Material*>& MaterialRegistry::GetMaterials()
 	{
 		return materials;
 	}
 
-	void MaterialManager::DestroyImmediate(Material& material)
+	void MaterialRegistry::DestroyImmediate(Material& material)
 	{
 		DestroyImmediate(material.ID);
 	}
 
-	void MaterialManager::DestroyImmediate(unsigned int ID)
+	void MaterialRegistry::DestroyImmediate(unsigned int ID)
 	{
 		ServiceProvider::Instance().Get<EventSystem>()->Invoke<MaterialDelition>(ID);
 
@@ -121,22 +121,22 @@ namespace WaveEngine
 		materials.erase(ID);
 	}
 
-	void MaterialManager::Destroy(WaveMaterialBehaviour& waveMaterialBehaviour)
+	void MaterialRegistry::Destroy(WaveMaterialBehaviour& waveMaterialBehaviour)
 	{
 		DestroyBehaviour(waveMaterialBehaviour.GetID());
 	}
 
-	void MaterialManager::DestroyBehaviour(unsigned int ID)
+	void MaterialRegistry::DestroyBehaviour(unsigned int ID)
 	{
 		waveMaterialBehaviourToDestroy.insert(ID);
 	}
 
-	void MaterialManager::DestroyImmediate(WaveMaterialBehaviour& waveMaterialBehaviour)
+	void MaterialRegistry::DestroyImmediate(WaveMaterialBehaviour& waveMaterialBehaviour)
 	{
 		DestroyImmediateBehaviour(waveMaterialBehaviour.GetID());
 	}
 
-	void MaterialManager::DestroyImmediateBehaviour(unsigned int ID)
+	void MaterialRegistry::DestroyImmediateBehaviour(unsigned int ID)
 	{
 		materialsBehaviours[ID]->Dispose();
 		delete materialsBehaviours[ID];

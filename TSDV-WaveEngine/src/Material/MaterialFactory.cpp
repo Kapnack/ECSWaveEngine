@@ -5,7 +5,7 @@
 #include <string>
 
 #include "Material.h"
-#include "MaterialManager.h"
+#include "MaterialRegistry.h"
 #include "FileReader/FileReader.h"
 #include "ServiceProvider/ServiceProvider.h"
 
@@ -19,9 +19,9 @@ namespace WaveEngine
 	{
 	}
 
-	MaterialManager* MaterialFactory::GetMaterialManager()
+	MaterialRegistry* MaterialFactory::GetMaterialRegistry()
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>();
+		return ServiceProvider::Instance().Get<MaterialRegistry>();
 	}
 
 	FileReader* MaterialFactory::GetFileReader()
@@ -109,7 +109,7 @@ namespace WaveEngine
 		int i = 0;
 		string selectedName = name.data();
 
-		while (GetMaterialManager()->GetMaterial(selectedName))
+		while (GetMaterialRegistry()->GetMaterial(selectedName))
 		{
 			++i;
 			selectedName = string(name) + " (" + to_string(i) + ")";
@@ -117,7 +117,7 @@ namespace WaveEngine
 
 		newMaterial->SetName(selectedName);
 		newMaterial->gpuID = gpuID;
-		GetMaterialManager()->SaveMaterial(newMaterial);
+		GetMaterialRegistry()->SaveMaterial(newMaterial);
 
 		return newMaterial;
 	}

@@ -22,7 +22,7 @@ namespace WaveEngine
 	class EntityManager;
 	class MaterialFactory;
 
-	class MaterialManager final : public Service
+	class MaterialRegistry final : public Service
 	{
 	private:
 
@@ -45,8 +45,8 @@ namespace WaveEngine
 		void UpdateMaterials();
 		void Update();
 
-		MaterialManager();
-		~MaterialManager();
+		MaterialRegistry();
+		~MaterialRegistry();
 
 		friend class Engine;
 		friend class Material;
@@ -78,4 +78,4 @@ namespace WaveEngine
 	};
 }
 
-#include "MaterialManager.tpp"
+#include "MaterialRegistry.tpp"

@@ -2,29 +2,27 @@
 
 #include "ServiceProvider/Service.h"
 
-#include <utility>
-#include <glm/fwd.hpp>
-#include <vector>
 #include <list>
+#include <utility>
+#include <vector>
 #include <unordered_map>
 
-#include "Window/Window.h"
 #include "VertexData.h"
-#include "ECS/CompontRegistry/ComponentRegistry.h"
-#include "Mesh/MeshManager/MeshManager.h"
-#include "Material/MaterialManager.h"
+#include "Plane/Plane.h"
+#include "Window/Window.h"
 #include "ECS/MaterialID.h"
 #include "ECS/Mesh/MeshID.h"
-#include "ECS/Transform/ECSTransform.h"
-#include "WaveMath/Vector3/Vector3.h"
-#include "BoundingBox/BoundingBox.h"
-#include "Material/Material.h"
-#include "FileReader/FileReader.h"
-#include "Material/MaterialFactory.h"
 #include "Material/Color/Color.h"
+#include "FileReader/FileReader.h"
+#include "BoundingBox/BoundingBox.h"
+#include "WaveMath/Vector3/Vector3.h"
+#include "Material/MaterialFactory.h"
+#include "Material/MaterialRegistry.h"
+#include "ECS/Transform/ECSTransform.h"
+#include "WaveMath/Matrix4x4/Matrix4x4.h"
+#include "Mesh/MeshManager/MeshManager.h"
 #include "TextureImporter/TextureManager.h"
-#include <Plane/Plane.h>
-#include <WaveMath/Matrix4x4/Matrix4x4.h>
+#include "ECS/CompontRegistry/ComponentRegistry.h"
 
 using namespace std;
 
@@ -118,7 +116,7 @@ namespace WaveEngine
 
 		Window* GetWindow();
 
-		MaterialManager* GetMaterialManager();
+		MaterialRegistry* GetMaterialRegistry();
 
 		MeshManager* GetMeshManager();
 

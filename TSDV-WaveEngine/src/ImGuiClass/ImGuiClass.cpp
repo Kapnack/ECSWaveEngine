@@ -29,9 +29,9 @@ namespace WaveEngine
 		return ServiceProvider::Instance().Get<WaveObjectRegistry>();
 	}
 
-	MaterialManager* ImGuiClass::GetMaterialManager()
+	MaterialRegistry* ImGuiClass::GetMaterialRegistry()
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>();
+		return ServiceProvider::Instance().Get<MaterialRegistry>();
 	}
 
 	Window* ImGuiClass::GetWindow()
@@ -162,7 +162,7 @@ namespace WaveEngine
 			ImGui::Separator();
 		}
 
-		unordered_map<unsigned int, Material*>& materials = GetMaterialManager()->GetMaterials();
+		unordered_map<unsigned int, Material*>& materials = GetMaterialRegistry()->GetMaterials();
 
 		for (unordered_map<unsigned int, Material*>::iterator it = materials.begin(); it != materials.end(); ++it)
 		{

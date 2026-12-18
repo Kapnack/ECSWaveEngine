@@ -2,7 +2,7 @@
 #define WAVE_ENGINE_MATERIAL
 
 #include "Material.h"
-#include "MaterialManager.h"
+#include "MaterialRegistry.h"
 #include "MaterialBehaviourConcept.h"
 #include "ServiceProvider/ServiceProvider.h"
 
@@ -11,7 +11,7 @@ namespace WaveEngine
 	template<MaterialBehaviourConcept T>
 	void Material::SetBehaviour()
 	{
-		ServiceProvider::Instance().Get<MaterialManager>()->SetMaterialBehaviour<T>(GetID());
+		ServiceProvider::Instance().Get<MaterialRegistry>()->SetMaterialBehaviour<T>(GetID());
 	}
 }
 

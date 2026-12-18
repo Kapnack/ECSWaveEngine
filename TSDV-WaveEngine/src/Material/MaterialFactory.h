@@ -3,7 +3,7 @@
 #include "Material.h"
 #include "FileReader/FileReader.h"
 #include "ServiceProvider/Service.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 
 using namespace std;
 
@@ -17,7 +17,7 @@ namespace WaveEngine
 
 		unsigned int currentMaterialID = WObject::NULL_OBJECT;
 
-		MaterialManager* GetMaterialManager();
+		MaterialRegistry* GetMaterialRegistry();
 		FileReader* GetFileReader();
 
 		unsigned int CompileShader(const string_view source, const unsigned int type);

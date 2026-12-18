@@ -13,7 +13,7 @@
 #include "ImGuiClass/ImGuiClass.h"
 #include "ECS/Managers/DrawLogic.h"
 #include "EventSystem/EventSystem.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "Material/MaterialFactory.h"
 #include "ECS/WaveObject/WaveObject.h"
 #include "CameraManager/CameraManager.h"
@@ -69,7 +69,7 @@ namespace WaveEngine
 		Renderer* GetRenderer() const;
 		BinarySpacePartition* GetBinarySpacePartition() const;
 		CameraManager* GetCameraManager() const;
-		MaterialManager* GetMaterialManager() const;
+		MaterialRegistry* GetMaterialRegistry() const;
 		MaterialFactory* GetMaterialFactory() const;
 		Input* GetInput() const;
 		Time* GetTime() const;

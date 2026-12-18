@@ -41,7 +41,7 @@ namespace WaveEngine
 		if (!storages.contains(typeIndex))
 			storages[typeIndex] = new ComponentContainer<T>();
 
-		static_cast<ComponentContainer<T>*>(storages.at(typeIndex))->Add(entity);
+		static_cast<ComponentContainer<T>*>(storages.at(typeIndex))->Add(entity, ++componentsCurrentID[typeIndex]);
 
 		return static_cast<ComponentContainer<T>*>(storages.at(typeIndex))->Get(entity);
 	}

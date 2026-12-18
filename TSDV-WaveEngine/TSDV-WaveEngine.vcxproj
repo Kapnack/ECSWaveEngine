@@ -199,7 +199,7 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
     <ClCompile Include="src\ModelImporter\ModelImporter.cpp" />
     <ClCompile Include="src\ECS\Camera\Camera.cpp" />
     <ClCompile Include="src\Material\MaterialFactory.cpp" />
-    <ClCompile Include="src\Material\MaterialManager.cpp" />
+    <ClCompile Include="src\Material\MaterialRegistry.cpp" />
     <ClCompile Include="src\FileReader\FileReader.cpp" />
     <ClCompile Include="src\Input\Input.cpp" />
     <ClCompile Include="src\Engine\Engine.cpp" />
@@ -282,7 +282,7 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
     <ClInclude Include="src\ECS\Camera\Camera.h" />
     <ClInclude Include="lib\json.hpp" />
     <ClInclude Include="src\Material\MaterialFactory.h" />
-    <ClInclude Include="src\Material\MaterialManager.h" />
+    <ClInclude Include="src\Material\MaterialRegistry.h" />
     <ClInclude Include="src\FileReader\FileReader.h" />
     <ClInclude Include="src\Input\Input.h" />
     <ClInclude Include="src\Engine\Engine.h" />
@@ -307,7 +307,7 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
     <None Include="src\ECS\WaveObject\WaveObject.tpp" />
     <None Include="src\Engine\Engine.tpp" />
     <None Include="src\Material\Material.tpp" />
-    <None Include="src\Material\MaterialManager.tpp" />
+    <None Include="src\Material\MaterialRegistry.tpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

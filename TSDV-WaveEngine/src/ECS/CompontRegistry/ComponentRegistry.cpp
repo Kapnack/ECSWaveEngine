@@ -31,7 +31,7 @@ namespace WaveEngine
 		if (storage.Has(entity))
 			return storage.GetBase(entity);
 
-		storage.Add(entity);
+		storage.Add(entity, ++componentsCurrentID[typeIndex]);
 
 		componentsPerEntity[entity].insert(typeIndex);
 		entitiesPerComponents[typeIndex].insert(entity);

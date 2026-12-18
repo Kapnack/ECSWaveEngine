@@ -25,6 +25,10 @@ namespace WaveEngine
 	{
 	private:
 
+		//TODO: Create a factory.
+		unordered_map<type_index, unsigned int> componentsCurrentID;
+
+
 		unordered_map<type_index, IStorage*> storages;
 		unordered_map<unsigned int, unordered_set<type_index>> componentsPerEntity;
 		set<pair<unsigned int, type_index>> componentsToRemovePerEntity;

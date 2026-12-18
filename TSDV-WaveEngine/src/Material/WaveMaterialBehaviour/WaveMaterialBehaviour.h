@@ -9,7 +9,7 @@ namespace WaveEngine
 	class Renderer;
 	class Material;
 	class WaveObject;
-	class MaterialManager;
+	class MaterialRegistry;
 
 	class WAVEEXPORT WaveMaterialBehaviour : public WObject
 	{
@@ -29,7 +29,7 @@ namespace WaveEngine
 		void UnBind();
 
 		friend class Renderer;
-		friend class MaterialManager;
+		friend class MaterialRegistry;
 
 	protected:
 

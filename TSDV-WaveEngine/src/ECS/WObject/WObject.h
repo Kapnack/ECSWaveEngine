@@ -17,7 +17,7 @@ namespace WaveEngine
 	class TextureManager;
 	class MaterialFactory;
 	class TextureImporter;
-	class MaterialManager;
+	class MaterialRegistry;
 	class WaveObjectFactory;
 	class ComponentRegistry;
 	class WaveObjectRegistry;
@@ -40,7 +40,7 @@ namespace WaveEngine
 		friend class TextureManager;
 		friend class TextureImporter;
 		friend class MaterialFactory;
-		friend class MaterialManager;
+		friend class MaterialRegistry;
 		friend class WaveObjectFactory;
 		friend class ComponentRegistry;
 		friend class WaveObjectRegistry;

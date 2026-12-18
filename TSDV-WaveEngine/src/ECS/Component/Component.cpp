@@ -9,6 +9,11 @@
 
 namespace WaveEngine
 {
+	void Component::SetOwnerID(unsigned int ownerID)
+	{
+		this->ownerID = ownerID;
+	}
+
 	void Component::Copy(const Component& component)
 	{
 	}
@@ -34,7 +39,7 @@ namespace WaveEngine
 
 	WaveObject& Component::GetWaveObject() const
 	{
-		return ServiceProvider::Instance().Get<WaveObjectRegistry>()->GetWaveObject(GetID());
+		return ServiceProvider::Instance().Get<WaveObjectRegistry>()->GetWaveObject(ownerID);
 	}
 
 	ECSTransform& Component::GetTransform() const

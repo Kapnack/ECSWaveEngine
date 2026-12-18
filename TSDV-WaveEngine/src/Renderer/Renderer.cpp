@@ -18,7 +18,7 @@
 #include "Material/Color/Color.h"
 #include "FileReader/FileReader.h"
 #include "BoundingBox/BoundingBox.h"
-#include "Material/MaterialManager.h"
+#include "Material/MaterialRegistry.h"
 #include "WaveMath/Vector3/Vector3.h"
 #include "Material/MaterialFactory.h"
 #include "ECS/WaveObject/WaveObject.h"
@@ -52,9 +52,9 @@ namespace WaveEngine
 		return ServiceProvider::Instance().Get<Window>();
 	}
 
-	MaterialManager* Renderer::GetMaterialManager()
+	MaterialRegistry* Renderer::GetMaterialRegistry()
 	{
-		return ServiceProvider::Instance().Get<MaterialManager>();
+		return ServiceProvider::Instance().Get<MaterialRegistry>();
 	}
 
 	MeshManager* Renderer::GetMeshManager()
@@ -214,7 +214,7 @@ namespace WaveEngine
 		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 		glEnableVertexAttribArray(0);
 
-		Material& mat = GetMaterialManager()->GetMaterial(debugMaterialID);
+		Material& mat = GetMaterialRegistry()->GetMaterial(debugMaterialID);
 		mat.Bind();
 
 		for (Camera& camera : GetComponentRegistry()->GetComponentStorage<Camera>().GetComponents())
@@ -273,7 +273,7 @@ namespace WaveEngine
 		glEnableVertexAttribArray(0);
 
 		Camera& camera = GetComponentRegistry()->GetComponentStorage<Camera>().GetFirst();
-		Material& mat = GetMaterialManager()->GetMaterial(infinitePlaneMaterialID);
+		Material& mat = GetMaterialRegistry()->GetMaterial(infinitePlaneMaterialID);
 
 		if (!mat)
 		{
@@ -361,7 +361,7 @@ namespace WaveEngine
 				continue;
 
 			Material& materialToUse =
-				GetMaterialManager()->GetMaterial(batchingIT->first);
+				GetMaterialRegistry()->GetMaterial(batchingIT->first);
 
 			WaveMaterialBehaviour* materialBehaviour = nullptr;
 			materialToUse.TryGetBehaviour(materialBehaviour);

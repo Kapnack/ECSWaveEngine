@@ -1,7 +1,11 @@
 #pragma once
 
-#include <new>
 #include <vector>
+#include <unordered_map>
+#include <algorithm>
+#include <stdexcept>
+#include <cassert>
+#include <utility>
 #include <type_traits>
 
 #include "ECS/Component/Component.h"
@@ -26,9 +30,11 @@ namespace WaveEngine
 		{
 		}
 
-		virtual void Add(unsigned int entitiy) = 0;
+		virtual void Add(unsigned int entity, unsigned int componentID) = 0;
 
 		virtual bool Has(unsigned int entity) const = 0;
+
+		virtual unsigned int Count(unsigned int entity) const = 0;
 
 		virtual void Remove(unsigned int entity) = 0;
 
@@ -37,7 +43,7 @@ namespace WaveEngine
 
 		virtual void CopyComponent(unsigned int dst, unsigned int src) = 0;
 
-		virtual constexpr bool GetIsTypeWaveBehaviour() { return false; };
+		virtual constexpr bool GetIsTypeWaveBehaviour() { return false; }
 
 		virtual WaveBehaviour* GetAsWaveBehaviour(unsigned int entity) { return nullptr; }
 	};
@@ -49,96 +55,214 @@ namespace WaveEngine
 
 		vector<T> components;
 		vector<unsigned int> entities;
-		vector<unsigned int> componentByEntity;
+		vector<vector<int>> indicesByEntity;
+		unordered_map<unsigned int, int> indexByID;
 
-		unsigned int ToSlot(int index)
+		vector<int>* FindIndices(unsigned int entity)
 		{
-			return static_cast<unsigned int>(index) + 1;
+			if (entity >= indicesByEntity.size())
+				return nullptr;
+
+			vector<int>& indices = indicesByEntity[entity];
+
+			return indices.empty() ? nullptr : &indices;
 		}
 
-		int ToIndex(unsigned int slot)
+		const vector<int>* FindIndices(unsigned int entity) const
 		{
-			return slot - 1;
+			if (entity >= indicesByEntity.size())
+				return nullptr;
+
+			const vector<int>& indices = indicesByEntity[entity];
+
+			return indices.empty() ? nullptr : &indices;
 		}
 
-	public:
-
-		void Add(unsigned int entity) override
+		void Validate()
 		{
-			if (entity == WObject::NULL_OBJECT)
+#ifndef NDEBUG
+			assert(components.size() == entities.size());
+			assert(indexByID.size() == components.size());
+
+			for (int i = 0; i < static_cast<int>(components.size()); ++i)
+			{
+				assert(indexByID.at(components[i].GetID()) == i);
+
+				const vector<int>& owned = indicesByEntity.at(entities[i]);
+				assert(find(owned.begin(), owned.end(), i) != owned.end());
+			}
+
+			for (unsigned int entity = 0; entity < indicesByEntity.size(); ++entity)
+				for (int index : indicesByEntity[entity])
+					assert(entities.at(index) == entity);
+#endif
+		}
+
+		void RemoveByID(unsigned int componentID)
+		{
+			unordered_map<unsigned int, int>::iterator found = indexByID.find(componentID);
+
+			if (found == indexByID.end())
 				return;
 
-			if (entity >= componentByEntity.size())
-				componentByEntity.resize(entity + 1, WObject::NULL_OBJECT);
+			const unsigned int owner = entities[found->second];
 
-			size_t index = components.size();
+			Component& componentToRemove = static_cast<Component&>(components[found->second]);
 
-			components.emplace_back();
-			entities.push_back(entity);
+			componentToRemove.SetActive(false);
+			componentToRemove.Dispose();
 
-			componentByEntity[entity] = ToSlot(index);
+			found = indexByID.find(componentID);
 
-			T& component = Get(entity);
+			if (found == indexByID.end())
+				return;
 
-			component.SetID(entity);
-			component.SetActive(true);
-			component.Init();
-			component.LateInit();
-		}
+			const int index = found->second;
+			const int last = static_cast<int>(components.size()) - 1;
 
-		bool Has(unsigned int entity) const override
-		{
-			if (entity == WObject::NULL_OBJECT || entity >= componentByEntity.size())
-				return false;
+			indexByID.erase(found);
 
-			return componentByEntity[entity] != WObject::NULL_OBJECT;
-		}
+			vector<int>& mine = indicesByEntity[owner];
+			mine.erase(remove(mine.begin(), mine.end(), index), mine.end());
 
-		void Remove(unsigned int entity) override
-		{
-			Get(entity).SetActive(false);
-			Get(entity).Dispose();
-
-			size_t index = ToIndex(componentByEntity[entity]);
-			size_t lastIndex = components.size() - 1;
-
-			if (index != lastIndex)
+			if (index != last)
 			{
-				components[index] = components[lastIndex];
+				const unsigned int movedEntity = entities[last];
+				const unsigned int movedID = components[last].GetID();
 
-				entities[index] = entities[lastIndex];
+				components[index] = std::move(components[last]);
 
-				componentByEntity[entities[index]] = ToSlot(index);
+				components[index].SetID(movedID);
+				components[index].SetOwnerID(movedEntity);
+
+				entities[index] = movedEntity;
+				indexByID[movedID] = index;
+
+				vector<int>& theirs = indicesByEntity[movedEntity];
+				replace(theirs.begin(), theirs.end(), last, index);
 			}
 
 			components.pop_back();
 			entities.pop_back();
 
-			componentByEntity[entity] = WObject::NULL_OBJECT;
+			Validate();
+		}
+
+	public:
+
+		void Add(unsigned int entity, unsigned int componentID) override
+		{
+			if (entity == WObject::NULL_OBJECT || componentID == WObject::NULL_OBJECT)
+				return;
+
+			if (indexByID.contains(componentID))
+				return;
+
+			if (entity >= indicesByEntity.size())
+				indicesByEntity.resize(entity + 1);
+
+			const int index = static_cast<int>(components.size());
+
+			components.emplace_back();
+			entities.push_back(entity);
+			indexByID[componentID] = index;
+			indicesByEntity[entity].push_back(index);
+
+			Component& component = static_cast<Component&>(components[index]);
+
+			component.SetID(componentID);
+			component.SetOwnerID(entity);
+			component.SetActive(true);
+			component.Init();
+
+			unordered_map<unsigned int, int>::iterator it = indexByID.find(componentID);
+
+			if (it != indexByID.end())
+				components[it->second].LateInit();
+
+			Validate();
+		}
+
+		bool Has(unsigned int entity) const override
+		{
+			return FindIndices(entity) != nullptr;
+		}
+
+		bool HasID(unsigned int componentID) const
+		{
+			if (componentID == WObject::NULL_OBJECT)
+				return false;
+
+			return indexByID.contains(componentID);
+		}
+
+		unsigned int Count(unsigned int entity) const override
+		{
+			const vector<int>* indices = FindIndices(entity);
+
+			return indices ? static_cast<unsigned int>(indices->size()) : 0u;
+		}
+
+		void Remove(unsigned int entity) override
+		{
+			vector<int>* indices = FindIndices(entity);
+
+			if (!indices)
+				return;
+
+			vector<unsigned int> ids;
+			ids.reserve(indices->size());
+
+			for (int index : *indices)
+				ids.push_back(components[index].GetID());
+
+			for (unsigned int id : ids)
+				RemoveByID(id);
+		}
+
+		void RemoveByComponentID(unsigned int componentID)
+		{
+			RemoveByID(componentID);
+		}
+
+		T& GetByID(unsigned int componentID)
+		{
+			return components.at(indexByID.at(componentID));
 		}
 
 		T& Get(unsigned int entity)
 		{
-			return components.at(ToIndex(componentByEntity[entity]));
+			vector<int>* indices = FindIndices(entity);
+
+			if (!indices)
+				throw out_of_range("ComponentContainer::Get: entity has no component of this type");
+
+			return components.at(indices->front());
+		}
+
+		vector<T*> GetAll(unsigned int entity)
+		{
+			vector<T*> result;
+
+			if (vector<int>* indices = FindIndices(entity))
+			{
+				result.reserve(indices->size());
+
+				for (int index : *indices)
+					result.push_back(&components[index]);
+			}
+
+			return result;
 		}
 
 		T* TryGet(unsigned int entity)
 		{
-			if (!Has(entity))
+			vector<int>* indices = FindIndices(entity);
+
+			if (!indices)
 				return nullptr;
 
-			return &components[ToIndex(componentByEntity[entity])];
-		}
-
-		Component& GetBase(unsigned int entity) override
-		{
-			return *static_cast<Component*>(&Get(entity));
-		}
-
-		T& GetFirst()
-		{
-			typename std::vector<T>::iterator it = components.begin();
-			return *it;
+			return &components.at(indices->front());
 		}
 
 		bool TryGet(unsigned int entity, T*& component)
@@ -147,19 +271,61 @@ namespace WaveEngine
 			return component != nullptr;
 		}
 
+		Component& GetBase(unsigned int entity) override
+		{
+			return static_cast<Component&>(Get(entity));
+		}
+
+		T& GetFirst()
+		{
+			return components.at(0);
+		}
+
+		T* TryGetByID(unsigned int componentID)
+		{
+			unordered_map<unsigned int, int>::iterator it = indexByID.find(componentID);
+
+			if (it == indexByID.end())
+				return nullptr;
+
+			return &components[it->second];
+		}
+
+		bool TryGetByID(unsigned int componentID, T*& component)
+		{
+			component = TryGetByID(componentID);
+			return component != nullptr;
+		}
+
 		vector<T>& GetComponents()
 		{
 			return components;
 		}
 
-		vector<Component*> GetBaseComponents()
+		vector<Component*> GetBaseComponents() override
 		{
 			vector<Component*> componentAsBase;
+			componentAsBase.reserve(components.size());
 
 			for (T& component : components)
 				componentAsBase.push_back(&component);
 
 			return componentAsBase;
+		}
+
+		vector<Component*> GetBaseComponents(unsigned int entity)
+		{
+			vector<Component*> result;
+
+			if (vector<int>* indices = FindIndices(entity))
+			{
+				result.reserve(indices->size());
+
+				for (int index : *indices)
+					result.push_back(&components[index]);
+			}
+
+			return result;
 		}
 
 		const vector<unsigned int>& GetEntities() const
@@ -185,10 +351,26 @@ namespace WaveEngine
 
 		void CopyComponent(unsigned int dst, unsigned int src) override
 		{
-			Component& destiny = static_cast<Component&>(Get(dst));
-			Component& source = static_cast<Component&>(Get(src));
+			vector<int>* from = FindIndices(src);
+			vector<int>* to = FindIndices(dst);
 
-			destiny.Copy(source);
+			if (!from || !to)
+				return;
+
+			const size_t count = min(from->size(), to->size());
+
+			for (size_t i = 0; i < count; ++i)
+			{
+				Component& destiny = static_cast<Component&>(components[(*to)[i]]);
+				const Component& source = static_cast<Component&>(components[(*from)[i]]);
+
+				const unsigned int id = destiny.GetID();
+
+				destiny.Copy(source);
+
+				destiny.SetID(id);
+				destiny.SetOwnerID(dst);
+			}
 		}
 
 		T& operator[](unsigned int entityID)

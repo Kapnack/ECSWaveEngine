@@ -45,7 +45,7 @@
     <ClCompile Include="src\FileReader\FileReader.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="src\Material\MaterialManager.cpp">
+    <ClCompile Include="src\Material\MaterialRegistry.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="src\Material\MaterialFactory.cpp">
@@ -233,7 +233,7 @@
     <ClInclude Include="src\FileReader\FileReader.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="src\Material\MaterialManager.h">
+    <ClInclude Include="src\Material\MaterialRegistry.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="lib\json.hpp">
@@ -438,7 +438,7 @@
     <None Include="src\Engine\Engine.tpp" />
     <None Include="src\ECS\WaveObject\WaveObject.tpp" />
     <None Include="src\Material\Material.tpp" />
-    <None Include="src\Material\MaterialManager.tpp" />
+    <None Include="src\Material\MaterialRegistry.tpp" />
     <None Include="src\ECS\CompontRegistry\ComponentRegistry.tpp" />
     <None Include="src\ECS\System\SystemFactory\WaveSystemFactory.tpp" />
     <None Include="src\ECS\System\SystemRegistry\WaveSystemRegistry.tpp" />
