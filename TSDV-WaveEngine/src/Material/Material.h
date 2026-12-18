@@ -3,7 +3,6 @@
 #include <vector>
 #include <string>
 #include <GL/glew.h>
-#include <glm/fwd.hpp>
 #include <unordered_map>
 
 #include "Export.h"
@@ -92,10 +91,6 @@ namespace WaveEngine
 		void SetVec4(const std::string& name, Color value);
 		void SetVec4(const std::string& name, float x, float y, float z, float w);
 		void SetMat4(const std::string& name, const Matrix4x4& value);
-		void SetMat4(const std::string& name, const glm::mat4& value);
-		void SetGLMVec4(const std::string& name, const glm::vec4& value);
-		void SetGLMVec3(const std::string& name, const glm::vec3& value);
-		void SetGLMVec2(const std::string& name, const glm::vec2& value);
 		void SetFloat(const std::string& name, float value);
 		void SetInt(const std::string& name, const int& value);
 		void SetBool(const std::string& name, const bool& value);

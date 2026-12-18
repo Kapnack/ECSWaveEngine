@@ -3,12 +3,6 @@
 #include <string>
 #include <GL/glew.h>
 
-#define GLM_FORCE_ALIGNED_GENTYPES
-#include <glm/glm.hpp>
-#include <glm/gtc/type_ptr.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-
-
 #include "Color/Color.h"
 #include "MaterialRegistry.h"
 #include "ECS/WObject/WObject.h"
@@ -130,32 +124,44 @@ namespace WaveEngine
 
 	void Material::SetVec2(const std::string& name, float x, float y)
 	{
-		SetGLMVec2(name, glm::vec2(x, y));
+		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
+		if (it == uniforms.end())
+			return;
+
+		glUniform2f(it->second.location, x, y);
 	}
 
 	void Material::SetVec3(const std::string& name, Vector3 value)
 	{
-		SetGLMVec3(name, glm::vec3(value.x, value.y, value.z));
+		SetVec3(name, value.x, value.y, value.z);
 	}
 
 	void Material::SetVec3(const std::string& name, float x, float y, float z)
 	{
-		SetGLMVec3(name, glm::vec3(x, y, z));
+		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
+		if (it == uniforms.end())
+			return;
+
+		glUniform3f(it->second.location, x, y, z);
 	}
 
 	void Material::SetVec4(const std::string& name, const Vector4& value)
 	{
-		SetGLMVec4(name, glm::vec4(value.x, value.y, value.z, value.w));
+		SetVec4(name, value.x, value.y, value.z, value.w);
 	}
 
 	void Material::SetVec4(const std::string& name, Color value)
 	{
-		SetGLMVec4(name, glm::vec4(value.r, value.g, value.b, value.a));
+		SetVec4(name, value.r, value.g, value.b, value.a);
 	}
 
 	void Material::SetVec4(const std::string& name, float x, float y, float z, float w)
 	{
-		SetGLMVec4(name, glm::vec4(x, y, z, w));
+		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
+		if (it == uniforms.end())
+			return;
+
+		glUniform4f(it->second.location, x, y, z, w);
 	}
 
 	void Material::SetMat4(const std::string& name, const Matrix4x4& value)
@@ -165,42 +171,6 @@ namespace WaveEngine
 			return;
 
 		glUniformMatrix4fv(it->second.location, it->second.size, GL_FALSE, &value.m00);
-	}
-
-	void Material::SetMat4(const std::string& name, const glm::mat4& value)
-	{
-		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
-		if (it == uniforms.end())
-			return;
-
-		glUniformMatrix4fv(it->second.location, it->second.size, GL_FALSE, glm::value_ptr(value));
-	}
-
-	void Material::SetGLMVec4(const std::string& name, const glm::vec4& value)
-	{
-		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
-		if (it == uniforms.end())
-			return;
-
-		glUniform4f(it->second.location, value.x, value.y, value.z, value.w);
-	}
-
-	void Material::SetGLMVec3(const std::string& name, const glm::vec3& value)
-	{
-		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
-		if (it == uniforms.end())
-			return;
-
-		glUniform3fv(it->second.location, it->second.size, glm::value_ptr(value));
-	}
-
-	void Material::SetGLMVec2(const std::string& name, const glm::vec2& value)
-	{
-		unordered_map<string, Uniform>::iterator it = uniforms.find(name);
-		if (it == uniforms.end())
-			return;
-
-		glUniform2fv(it->second.location, it->second.size, glm::value_ptr(value));
 	}
 
 	void Material::SetFloat(const std::string& name, float value)

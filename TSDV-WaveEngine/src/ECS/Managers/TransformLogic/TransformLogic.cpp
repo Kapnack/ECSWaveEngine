@@ -1,7 +1,6 @@
 #include "TransformLogic.h"
 
 #include <vector>
-#include <glm/fwd.hpp>
 
 #include "ServiceProvider/ServiceProvider.h"
 #include "ECS/Transform/ECSTransform.h"
