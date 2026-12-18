@@ -25,6 +25,8 @@ namespace WaveEngine
 
 		WaveObject* CreateNewWaveObject();
 		void AddDefaultComponents(WaveObject& waveObject);
+		
+		void CloneHierarchy(WaveObject& newWaveObject, WaveObject& sampleObject);
 
 		friend class ServiceProvider;
 		friend class Engine;
@@ -32,5 +34,6 @@ namespace WaveEngine
 	public:
 
 		WaveObject& Instantiate(const char* name = nullptr);
+		WaveObject& Instantiate(WaveObject& waveObject, const char* name = nullptr);
 	};
 }

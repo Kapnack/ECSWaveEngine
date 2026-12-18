@@ -24,7 +24,7 @@ namespace WaveEngine
 
 		for (RigidBody& rigidBody : GetRigidBodyContainer().GetComponents())
 		{
-			if (rigidBody.GetWaveObject().IsStatic())
+			if (rigidBody.GetWaveObject().GetIsStatic())
 				continue;
 
 			if (rigidBody.IsGravityAffected())

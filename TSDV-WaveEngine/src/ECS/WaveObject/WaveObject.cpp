@@ -2,11 +2,13 @@
 
 #include <vector>
 #include <string>
+#include <typeindex>
 
 #include "ObjectNameSearch.h"
 #include "WaveObjectFactory.h"
 #include "WaveObjectRegistry.h"
 #include "ECS/WObject/WObject.h"
+#include "ECS/Component/Component.h"
 #include "Events/ObjectChangeName.h"
 #include "EventSystem/EventSystem.h"
 #include "ECS/Transform/ECSTransform.h"
@@ -84,7 +86,7 @@ namespace WaveEngine
 		this->isStatic = isStatic;
 	}
 
-	bool WaveObject::IsStatic() const
+	bool WaveObject::GetIsStatic() const
 	{
 		return isStatic;
 	}
@@ -98,4 +100,20 @@ namespace WaveEngine
 	{
 		return GetComponentRegistry()->GetComponent<BoundingBoxComp>(GetID());
 	}
+
+	Component& WaveObject::GetComponent(type_index typeIndex) const
+	{
+		return GetComponentRegistry()->GetComponent(GetID(), typeIndex);
+	}
+
+	//bool WaveObject::TryGetComponent(type_index typeIndex, Component*& component)
+	//{
+	//	component = TryGetComponent(typeIndex);
+	//	return component;
+	//}
+	//
+	//Component* WaveObject::TryGetComponent(type_index typeIndex)
+	//{
+	//	return GetComponentRegistry()->TryGetComponent(GetID(), typeIndex);
+	//}
 }

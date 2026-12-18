@@ -552,6 +552,11 @@ namespace WaveEngine
 			DestroyImmediate(*child);
 	}
 
+	void ECSTransform::Copy(const Component& component)
+	{
+		Copy(static_cast<const ECSTransform&>(component));
+	}
+
 	void ECSTransform::CalculateTRS()
 	{
 		localModel = Matrix4x4::TRS(Matrix4x4::CreateTranslate(position), Matrix4x4::CreateRotation(rotation), Matrix4x4::CreateScale(scale));
@@ -574,6 +579,11 @@ namespace WaveEngine
 		if (dirty)
 			return;
 
+		ForceDirty();
+	}
+
+	void ECSTransform::ForceDirty()
+	{
 		GetEventSystem()->Invoke<ObjectTransformDirtifyEvent>(GetID());
 
 		dirty = true;
@@ -584,7 +594,7 @@ namespace WaveEngine
 			ECSTransform* child = nullptr;
 
 			if (ServiceProvider::Instance().Get<ComponentRegistry>()->TryGet<ECSTransform>(childID, child))
-				child->MarkDirty();
+				child->ForceDirty();
 		}
 
 		if (parentID != WaveObject::NULL_OBJECT)
@@ -638,5 +648,16 @@ namespace WaveEngine
 	EventSystem* ECSTransform::GetEventSystem()
 	{
 		return ServiceProvider::Instance().Get<EventSystem>();
+	}
+
+	void ECSTransform::Copy(const ECSTransform& ecsTransform)
+	{
+		dirty = true;
+		hasChildDirty = true;
+		position = ecsTransform.position;
+		rotation = ecsTransform.rotation;
+		scale = ecsTransform.scale;
+		localModel = ecsTransform.localModel;
+		worldModel = ecsTransform.worldModel;
 	}
 }

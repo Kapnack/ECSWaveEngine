@@ -166,6 +166,8 @@ xcopy "$(OutDir)*.dll" "$(SolutionDir)" /i/y/s
     <ClCompile Include="src\ECS\Component\Component.cpp" />
     <ClCompile Include="src\ECS\Managers\WaveBehaviourLogic\WaveBehaviourLogic.cpp" />
     <ClCompile Include="src\ECS\Managers\WaveBehaviourLogic\WaveBehaviourLogic.h" />
+    <ClCompile Include="src\ECS\MaterialID.cpp" />
+    <ClCompile Include="src\ECS\Mesh\MeshID.cpp" />
     <ClCompile Include="src\ECS\RigidBody\RigidBody.cpp" />
     <ClCompile Include="src\ECS\RigidBody\RigidBodyLogic.cpp" />
     <ClCompile Include="src\ECS\System\SystemExecution\WaveSystemExecution.cpp" />

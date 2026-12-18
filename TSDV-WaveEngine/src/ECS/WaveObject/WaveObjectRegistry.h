@@ -22,6 +22,7 @@ class ServiceProvider;
 namespace WaveEngine
 {
 	class WaveObject;
+	class WaveObjectFactory;
 
 	class WaveObjectRegistry : Service
 	{
@@ -45,9 +46,13 @@ namespace WaveEngine
 
 		EventSystem* GetEventSystem();
 
+		string GetValidName(string name);
+
 		bool HasExactName(const string& name, const string& objectName);
 		bool ContainsInName(const string& name, const string& objectName);
 		bool StartsWithName(const string& name, const string& objectName);
+
+		friend class WaveObjectFactory;
 
 	public:
 

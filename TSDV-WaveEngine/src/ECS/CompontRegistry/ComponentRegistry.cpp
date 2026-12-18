@@ -24,6 +24,35 @@ namespace WaveEngine
 			delete storage->second;
 	}
 
+	Component& ComponentRegistry::AddComponent(unsigned int entity, type_index typeIndex)
+	{
+		IStorage& storage = *storages.at(typeIndex);
+
+		if (storage.Has(entity))
+			return storage.GetBase(entity);
+
+		storage.Add(entity);
+
+		componentsPerEntity[entity].insert(typeIndex);
+		entitiesPerComponents[typeIndex].insert(entity);
+
+		if (storage.GetIsTypeWaveBehaviour())
+		{
+			waveBehavioursByEntityID[entity].push_back(typeIndex);
+			entitiesPerComponents[typeid(WaveBehaviour)].insert(entity);
+
+			if (find(waveBehavioursType.begin(), waveBehavioursType.end(), typeIndex) == waveBehavioursType.end())
+				waveBehavioursType.push_back(typeIndex);
+		}
+
+		return storage.GetBase(entity);
+	}
+
+	void ComponentRegistry::CopyComponent(unsigned int dst, unsigned int src, type_index typeIndex)
+	{
+		storages.at(typeIndex)->CopyComponent(dst, src);
+	}
+
 	void ComponentRegistry::Update()
 	{
 		for (pair<unsigned int, type_index> componentToDestroy : componentsToRemovePerEntity)
@@ -120,5 +149,10 @@ namespace WaveEngine
 	Component& ComponentRegistry::GetComponent(unsigned int entity, type_index typeIndex)
 	{
 		return GetComponentStorage(typeIndex).GetBase(entity);
+	}
+
+	unordered_set<type_index>& ComponentRegistry::GetComponentsType(unsigned int entity)
+	{
+		return componentsPerEntity.at(entity);
 	}
 }

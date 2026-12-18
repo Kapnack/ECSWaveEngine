@@ -8,8 +8,10 @@
 #include "ECS/Transform/ECSTransform.h"
 #include "ServiceProvider/ServiceProvider.h"
 #include "ECS/BoundingBoxComp/BoundingBoxComp.h"
-#include "ECS/OrientedBoundingBoxComp/OrientedBoundingBoxComp.h"
 #include "ECS/CompontRegistry/ComponentRegistry.h"
+#include "ECS/OrientedBoundingBoxComp/OrientedBoundingBoxComp.h"
+#include <typeindex>
+#include <vector>
 
 namespace WaveEngine
 {
@@ -26,7 +28,20 @@ namespace WaveEngine
 	{
 		WaveObject* newWaveObject = CreateNewWaveObject();
 
-		GetWaveObjectRegistry()->AddObject(newWaveObject, name != nullptr ? name : "WaveObject: " + to_string(currentObjectID) + ".");
+		GetWaveObjectRegistry()->AddObject(newWaveObject, name != nullptr ? name : "WaveObject_" + to_string(currentObjectID));
+
+		return *newWaveObject;
+	}
+
+	WaveObject& WaveObjectFactory::Instantiate(WaveObject& waveObject, const char* name)
+	{
+		WaveObject* newWaveObject = CreateNewWaveObject();
+
+		GetWaveObjectRegistry()->AddObject(newWaveObject, GetWaveObjectRegistry()->GetValidName(name != nullptr ? name : waveObject.GetName().c_str()));
+
+		CloneHierarchy(*newWaveObject, waveObject);
+
+		newWaveObject->GetTransform().ForceDirty();
 
 		return *newWaveObject;
 	}
@@ -45,6 +60,28 @@ namespace WaveEngine
 		waveObject.AddComponent<ECSTransform>();
 		waveObject.AddComponent<BoundingBoxComp>();
 		waveObject.AddComponent<OrientedBoundingBoxComp>();
+	}
+
+	void WaveObjectFactory::CloneHierarchy(WaveObject& newWaveObject, WaveObject& sampleObject)
+	{
+		vector<type_index> types(GetComponenetRegistry()->GetComponentsType(sampleObject).begin(),
+			GetComponenetRegistry()->GetComponentsType(sampleObject).end());
+
+		for (type_index type : types)
+		{
+			GetComponenetRegistry()->AddComponent(newWaveObject, type);
+			GetComponenetRegistry()->CopyComponent(newWaveObject, sampleObject, type);
+		}
+
+		newWaveObject.SetStatic(sampleObject.GetIsStatic());
+
+		for (WaveObject* sampleChild : sampleObject.GetTransform().GetChilds())
+		{
+			WaveObject& newChild = Instantiate(*sampleChild);
+
+			newWaveObject.GetTransform().AddChild(newChild.GetID());
+			newChild.GetTransform().SetParent(newWaveObject.GetID());
+		}
 	}
 
 	ComponentRegistry* WaveObjectFactory::GetComponenetRegistry()

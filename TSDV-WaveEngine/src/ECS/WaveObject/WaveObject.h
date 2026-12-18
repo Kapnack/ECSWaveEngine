@@ -2,9 +2,11 @@
 
 #include <vector>
 #include <string>
+#include <typeindex>
 
 #include "Export.h"
 #include "ObjectNameSearch.h"
+#include "ECS/Component/Component.h"
 #include "EventSystem/EventSystem.h"
 #include "ECS/Transform/ECSTransform.h"
 #include "ECS/Component/TypeComponent.h"
@@ -52,7 +54,7 @@ namespace WaveEngine
 		string GetName() const;
 
 		void SetStatic(bool isStatic);
-		bool IsStatic() const;
+		bool GetIsStatic() const;
 
 		ECSTransform& GetTransform() const;
 		BoundingBoxComp& GetBounds() const;
@@ -63,11 +65,17 @@ namespace WaveEngine
 		template<TypeComponent T>
 		T& GetComponent() const;
 
+		Component& GetComponent(type_index typeIndex) const;
+
 		template<TypeComponent T>
 		bool TryGetComponent(T*& component);
 
 		template<TypeComponent T>
 		T* TryGetComponent();
+
+		//bool TryGetComponent(type_index typeIndex, Component*& component);
+		//
+		//Component* TryGetComponent(type_index typeIndex);
 
 		template<TypeComponent T>
 		void RemoveComponent();

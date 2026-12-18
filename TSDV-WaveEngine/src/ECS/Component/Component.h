@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Export.h"
+#include "TypeComponent.h"
 #include "ECS/WObject/WObject.h"
 
 namespace WaveEngine
@@ -9,11 +10,18 @@ namespace WaveEngine
 	class ECSTransform;
 	class BoundingBoxComp;
 
+	template<TypeComponent T>
+	class ComponentContainer;
+
 	class WAVEEXPORT Component : public WObject
 	{
 	private:
 
+		template<TypeComponent T>
+		friend class ComponentContainer;
+
 		bool isActive = true;
+		virtual void Copy(const Component& component);
 
 	public:
 

@@ -32,6 +32,7 @@ namespace WaveEngine
 		unordered_map<type_index, set<unsigned int>> entitiesPerComponents;
 		vector<type_index> waveBehavioursType;
 
+
 	public:
 
 		ComponentRegistry();
@@ -39,11 +40,15 @@ namespace WaveEngine
 
 		void Update();
 
+		void CopyComponent(unsigned int dst, unsigned int src, type_index typeIndex);
+
 		template<TypeComponent... T>
 		tuple<T&...> AddComponents(unsigned int entity);
 
 		template<TypeComponent T>
 		T& AddComponent(unsigned int entity);
+
+		Component& AddComponent(unsigned int entity, type_index typeIndex);
 
 		template<TypeComponent T>
 		bool HasStorage();
@@ -99,6 +104,8 @@ namespace WaveEngine
 		T& GetComponent(unsigned int entity);
 
 		Component& GetComponent(unsigned int entity, type_index typeIndex);
+
+		unordered_set<type_index>& GetComponentsType(unsigned int entity);
 	};
 }
 

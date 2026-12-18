@@ -57,6 +57,7 @@ namespace WaveEngine
 
 		unsigned int GetID() const;
 
+		static WaveObject& Instantiate(WaveObject& waveObject);
 		static WaveObject& Instantiate(const char* modelDir, bool useAbsolutePath = true, const char* rootName = nullptr);
 
 		template<TypeComponent T>
@@ -89,6 +90,8 @@ namespace WaveEngine
 		static void DestroyImmediate(Texture& texture);
 		static void DestroyImmediate(Mesh& mesh);
 		static void DestroyImmediate(WaveMaterialBehaviour& waveMaterialBehaviour);
+
+		virtual void operator=(const WObject& wObject);
 
 		operator unsigned int();
 	};

@@ -9,6 +9,9 @@
 
 namespace WaveEngine
 {
+	void Component::Copy(const Component& component)
+	{
+	}
 	Component::Component()
 	{
 	}

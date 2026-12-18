@@ -1,10 +1,12 @@
 #pragma once
 
+#include <new>
 #include <vector>
 #include <type_traits>
 
 #include "ECS/Component/Component.h"
 #include "ECS/Component/TypeComponent.h"
+#include <ECS/WObject/WObject.h>
 
 using namespace std;
 
@@ -33,6 +35,10 @@ namespace WaveEngine
 		virtual Component& GetBase(unsigned int entity) = 0;
 		virtual vector<Component*> GetBaseComponents() = 0;
 
+		virtual void CopyComponent(unsigned int dst, unsigned int src) = 0;
+
+		virtual constexpr bool GetIsTypeWaveBehaviour() { return false; };
+
 		virtual WaveBehaviour* GetAsWaveBehaviour(unsigned int entity) { return nullptr; }
 	};
 
@@ -45,24 +51,32 @@ namespace WaveEngine
 		vector<unsigned int> entities;
 		vector<unsigned int> componentByEntity;
 
+		unsigned int ToSlot(int index)
+		{
+			return static_cast<unsigned int>(index) + 1;
+		}
+
+		int ToIndex(unsigned int slot)
+		{
+			return slot - 1;
+		}
+
 	public:
 
 		void Add(unsigned int entity) override
 		{
-			if (entity >= componentByEntity.size())
-			{
-				size_t oldSize = componentByEntity.size();
-				componentByEntity.resize(entity + 1);
-				for (size_t i = oldSize; i < componentByEntity.size(); ++i)
-					componentByEntity[i] = -1;
-			}
+			if (entity == WObject::NULL_OBJECT)
+				return;
 
-			int index = components.size();
+			if (entity >= componentByEntity.size())
+				componentByEntity.resize(entity + 1, WObject::NULL_OBJECT);
+
+			size_t index = components.size();
 
 			components.emplace_back();
 			entities.push_back(entity);
 
-			componentByEntity[entity] = index;
+			componentByEntity[entity] = ToSlot(index);
 
 			T& component = Get(entity);
 
@@ -74,40 +88,46 @@ namespace WaveEngine
 
 		bool Has(unsigned int entity) const override
 		{
-			if (entity >= componentByEntity.size())
+			if (entity == WObject::NULL_OBJECT || entity >= componentByEntity.size())
 				return false;
 
-			return componentByEntity[entity] != -1;
+			return componentByEntity[entity] != WObject::NULL_OBJECT;
 		}
 
 		void Remove(unsigned int entity) override
 		{
-			if (!Has(entity))
-				return;
-
 			Get(entity).SetActive(false);
 			Get(entity).Dispose();
 
-			int index = componentByEntity[entity];
-			int lastIndex = components.size() - 1;
+			size_t index = ToIndex(componentByEntity[entity]);
+			size_t lastIndex = components.size() - 1;
 
 			if (index != lastIndex)
 			{
 				components[index] = components[lastIndex];
+
 				entities[index] = entities[lastIndex];
 
-				componentByEntity[entities[index]] = index;
+				componentByEntity[entities[index]] = ToSlot(index);
 			}
 
 			components.pop_back();
 			entities.pop_back();
 
-			componentByEntity[entity] = -1;
+			componentByEntity[entity] = WObject::NULL_OBJECT;
 		}
 
 		T& Get(unsigned int entity)
 		{
-			return components.at(componentByEntity.at(entity));
+			return components.at(ToIndex(componentByEntity[entity]));
+		}
+
+		T* TryGet(unsigned int entity)
+		{
+			if (!Has(entity))
+				return nullptr;
+
+			return &components[ToIndex(componentByEntity[entity])];
 		}
 
 		Component& GetBase(unsigned int entity) override
@@ -119,19 +139,6 @@ namespace WaveEngine
 		{
 			typename std::vector<T>::iterator it = components.begin();
 			return *it;
-		}
-
-		T* TryGet(unsigned int entity)
-		{
-			if (entity >= componentByEntity.size())
-				return nullptr;
-
-			const unsigned int index = componentByEntity[entity];
-
-			if (index == -1)
-				return nullptr;
-
-			return &components[index];
 		}
 
 		bool TryGet(unsigned int entity, T*& component)
@@ -160,6 +167,11 @@ namespace WaveEngine
 			return entities;
 		}
 
+		constexpr bool GetIsTypeWaveBehaviour() override
+		{
+			return std::is_base_of_v<WaveBehaviour, T>;
+		}
+
 		WaveBehaviour* GetAsWaveBehaviour(unsigned int entity) override
 		{
 			if constexpr (std::is_base_of_v<WaveBehaviour, T>)
@@ -169,6 +181,14 @@ namespace WaveEngine
 			}
 
 			return nullptr;
+		}
+
+		void CopyComponent(unsigned int dst, unsigned int src) override
+		{
+			Component& destiny = static_cast<Component&>(Get(dst));
+			Component& source = static_cast<Component&>(Get(src));
+
+			destiny.Copy(source);
 		}
 
 		T& operator[](unsigned int entityID)

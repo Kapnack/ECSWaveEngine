@@ -13,6 +13,7 @@
 #include "Mesh/MeshManager/MeshManager.h"
 #include "TextureImporter/TextureManager.h"
 #include "ServiceProvider/ServiceProvider.h"
+#include "ECS/WaveObject/WaveObjectFactory.h"
 #include "ECS/WaveObject/WaveObjectRegistry.h"
 #include "ECS/CompontRegistry/ComponentRegistry.h"
 #include "Material/WaveMaterialBehaviour/WaveMaterialBehaviour.h"
@@ -37,6 +38,11 @@ namespace WaveEngine
 	unsigned int WObject::GetID() const
 	{
 		return ID;
+	}
+
+	WaveObject& WObject::Instantiate(WaveObject& waveObject)
+	{
+		return ServiceProvider::Instance().Get<WaveObjectFactory>()->Instantiate(waveObject);
 	}
 
 	WaveObject& WObject::Instantiate(const char* modelDir, bool useAbsolutePath, const char* rootName)
@@ -142,6 +148,11 @@ namespace WaveEngine
 	void WObject::DestroyImmediate(WaveMaterialBehaviour& waveMaterialBehaviour)
 	{
 		ServiceProvider::Instance().Get<MaterialManager>()->DestroyImmediate(waveMaterialBehaviour);
+	}
+
+	void WObject::operator=(const WObject& wObject)
+	{
+		ID = wObject.ID;
 	}
 
 	WObject::operator unsigned int()

@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "Export.h"
+#include "ECS/WObject/WObject.h"
 #include "ECS/Component/Component.h"
 #include "WaveMath/Vector3/Vector3.h"
 #include "WaveMath/Vector2/Vector2.h"
@@ -48,6 +49,7 @@ namespace WaveEngine
 		const Matrix4x4& GetLocalMatrix() const;
 
 		void MarkDirty();
+		void ForceDirty();
 		void MarkHasChildDirty();
 		void UnDirty();
 
@@ -58,6 +60,9 @@ namespace WaveEngine
 		void UnMarkChildDirty();
 
 		EventSystem* GetEventSystem();
+
+		void Copy(const Component& component) override;
+		void Copy(const ECSTransform& ecsTransform);
 
 		friend class Renderer;
 		friend class MeshLogic;

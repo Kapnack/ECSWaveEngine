@@ -79,6 +79,18 @@ namespace WaveEngine
 		return ServiceProvider::Instance().Get<EventSystem>();
 	}
 
+	string WaveObjectRegistry::GetValidName(string name)
+	{
+		string newName = name;
+
+		int i = 0;
+
+		while (waveObjectsIDByName.contains(newName))
+			newName = name + '_' + to_string(i);
+
+		return newName;
+	}
+
 	void WaveObjectRegistry::AddObject(WaveObject*& newWaveObject, const string_view name)
 	{
 		const int entityID = newWaveObject->GetID();
