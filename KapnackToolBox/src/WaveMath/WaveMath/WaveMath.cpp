@@ -170,6 +170,16 @@ int WaveMath::MinI(int a, int b)
 	return b + ((a - b) & ((a - b) >> 31));
 }
 
+unsigned int WaveMath::MaxUI(unsigned int a, unsigned int b)
+{
+	return a - ((a - b) & ((a - b) >> 31));
+}
+
+unsigned int WaveMath::MinUI(unsigned int a, unsigned int b)
+{
+	return b + ((a - b) & ((a - b) >> 31));
+}
+
 float WaveMath::MaxF(float a, float b)
 {
 	uint32_t bits = std::bit_cast<uint32_t>(a - b);

@@ -1,10 +1,10 @@
 #pragma once
 
 #include "Export.h"
-#include <type_traits>
+#include "Concepts.h"
 
 template<typename T>
-concept SignableObject = std::is_arithmetic_v<T>;
+concept SignableObject = Wave::IsArithmeticV<T>;
 
 class WAVEEXPORT WaveMath
 {
@@ -40,6 +40,8 @@ public:
 	static short MinS(short a, short b);
 	static int MaxI(int a, int b);
 	static int MinI(int a, int b);
+	static unsigned int MaxUI(unsigned int a, unsigned int b);
+	static unsigned int MinUI(unsigned int a, unsigned int b);
 	static float MaxF(float a, float b);
 	static float MinF(float a, float b);
 	static double MaxD(double a, double b);
