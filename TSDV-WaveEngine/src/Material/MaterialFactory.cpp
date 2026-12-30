@@ -110,10 +110,7 @@ namespace WaveEngine
 		string selectedName = name.data();
 
 		while (GetMaterialRegistry()->GetMaterial(selectedName))
-		{
-			++i;
-			selectedName = string(name) + " (" + to_string(i) + ")";
-		}
+			selectedName = string(name) + " (" + to_string(++i) + ")";
 
 		newMaterial->SetName(selectedName);
 		newMaterial->gpuID = gpuID;
