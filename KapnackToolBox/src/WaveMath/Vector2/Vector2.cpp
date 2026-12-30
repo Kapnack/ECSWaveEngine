@@ -152,46 +152,53 @@ Vector2 operator*(float scalar, Vector2 vector)
 	return Vector2(vector.x * scalar, vector.y * scalar);
 }
 
-void Vector2::operator*=(float scalar)
+Vector2& Vector2::operator*=(float scalar)
 {
 	x *= scalar;
 	y *= scalar;
+	return *this;
 }
 
-void Vector2::operator-=(Vector2 other)
+Vector2& Vector2::operator-=(Vector2 other)
 {
 	x -= other.x;
 	y -= other.y;
+	return *this;
 }
 
-void Vector2::operator+=(Vector2 other)
+Vector2& Vector2::operator+=(Vector2 other)
 {
 	x += other.x;
 	y += other.y;
+	return *this;
 }
 
-void Vector2::operator/=(Vector2 other)
+Vector2& Vector2::operator/=(Vector2 other)
 {
 	x /= other.x;
 	y /= other.y;
+	return *this;
 }
 
-void Vector2::operator/=(float scalar)
+Vector2& Vector2::operator/=(float scalar)
 {
 	x /= scalar;
 	y /= scalar;
+	return *this;
 }
 
-void Vector2::operator=(Vector2 other)
+Vector2& Vector2::operator=(Vector2 other)
 {
 	x = other.x;
 	y = other.y;
+	return *this;
 }
 
-void Vector2::operator=(Vector3 vector3)
+Vector2& Vector2::operator=(Vector3 vector3)
 {
 	x = vector3.x;
 	y = vector3.y;
+	return *this;
 }
 
 Vector2 Vector2::operator-(Vector2 other) const
