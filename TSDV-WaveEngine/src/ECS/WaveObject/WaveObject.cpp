@@ -38,10 +38,6 @@ namespace WaveEngine
 		return ServiceProvider::Instance().Get<WaveObjectFactory>();
 	}
 
-	WaveObject::WaveObject()
-	{
-	}
-
 	WaveObject& WaveObject::Find(const char* name, ObjectNameSearch objectNamerSearch)
 	{
 		return ServiceProvider::Instance().Get<WaveObjectRegistry>()->Find(name, objectNamerSearch);
@@ -60,6 +56,16 @@ namespace WaveEngine
 	vector<WaveObject*> WaveObject::FindAll(const char* name, ObjectNameSearch objectNamerSearch)
 	{
 		return ServiceProvider::Instance().Get<WaveObjectRegistry>()->FindAll(name, objectNamerSearch);
+	}
+
+	WaveObject::WaveObject(unsigned int ID)
+	{
+		SetID(ID);
+	}
+
+	WaveObject::WaveObject()
+	{
+		*this = GetWaveObjectFactory()->Instantiate();
 	}
 
 	WaveObject::WaveObject(const char* name)

@@ -13,6 +13,7 @@ namespace WaveEngine
 	class Material;
 	class Component;
 	class WaveObject;
+	class WaveObject;
 	class MeshFactory;
 	class TextureManager;
 	class MaterialFactory;
@@ -36,6 +37,7 @@ namespace WaveEngine
 
 		void SetID(unsigned int ID);
 
+		friend class WaveObject;
 		friend class MeshFactory;
 		friend class TextureManager;
 		friend class TextureImporter;

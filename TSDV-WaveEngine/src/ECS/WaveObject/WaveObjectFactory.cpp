@@ -48,8 +48,7 @@ namespace WaveEngine
 
 	WaveObject* WaveObjectFactory::CreateNewWaveObject()
 	{
-		WaveObject* newWaveObject = new WaveObject();
-		newWaveObject->SetID(++currentObjectID);
+		WaveObject* newWaveObject = new WaveObject(++currentObjectID);
 		AddDefaultComponents(*newWaveObject);
 
 		return newWaveObject;

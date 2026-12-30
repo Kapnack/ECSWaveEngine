@@ -31,7 +31,7 @@ namespace WaveEngine
 		WaveObjectRegistry* GetWaveObjectRegistry() const;
 		WaveObjectFactory* GetWaveObjectFactory() const;
 
-		WaveObject();
+		WaveObject(unsigned int ID);
 
 		friend class WObject;
 		friend class WaveObjectFactory;
@@ -47,6 +47,7 @@ namespace WaveEngine
 		static WaveObject* TryFind(const char* name, ObjectNameSearch objectNamerSearch = ObjectNameSearch::Exact);
 		static vector<WaveObject*> FindAll(const char* name, ObjectNameSearch objectNamerSearch = ObjectNameSearch::Contains);
 
+		WaveObject();
 		WaveObject(const char* name);
 		~WaveObject();
 
