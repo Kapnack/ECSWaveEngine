@@ -45,6 +45,18 @@
     <ClCompile Include="src\EventSystem\Event.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\Collection\Vector.tpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\String\String.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Memory\Memory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Collection\Dictionary.tpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\WaveMath\Matrix4x4\Matrix4x4.h">
@@ -110,10 +122,41 @@
     <ClInclude Include="src\MultiThreading\Parallel\Parallel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\String\String.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Memory\Memory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Collection\Vector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Collection\Dictionary.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Memory\SmartPointers\SharedPointer\SharedPointer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Memory\SmartPointers\UniquePointer\UniquePointer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Memory\SmartPointers\WeakPointer\WeakPointer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\String\StringBuilder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Concepts.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\ServiceProvider\ServiceProvider.tpp" />
     <None Include="src\Singleton\Singleton.tpp" />
     <None Include="cpp.hint" />
+    <None Include="src\Memory\Memory.tpp" />
+    <None Include="src\Memory\SmartPointers\SharedPointer\SharedPointer.tpp" />
+    <None Include="src\Memory\SmartPointers\WeakPointer\WeakPointer.tpp" />
+    <None Include="src\Memory\SmartPointers\UniquePointer\UniquePointer.tpp" />
   </ItemGroup>
 </Project>

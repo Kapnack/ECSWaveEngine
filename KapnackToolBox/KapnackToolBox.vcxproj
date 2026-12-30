@@ -1,9 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
       <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM">
+      <Configuration>Release</Configuration>
+      <Platform>ARM</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release|Win32">
       <Configuration>Release</Configuration>
@@ -32,7 +40,20 @@
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
@@ -60,7 +81,13 @@
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -74,6 +101,7 @@
     <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
@@ -100,7 +128,37 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;MAKEDLL;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)src</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;MAKEDLL;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)src</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -145,9 +203,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\Collection\Dictionary.tpp" />
+    <ClCompile Include="src\Collection\Vector.tpp" />
     <ClCompile Include="src\EventSystem\Event.cpp" />
     <ClCompile Include="src\EventSystem\EventSystem.cpp" />
+    <ClCompile Include="src\Memory\Memory.cpp" />
     <ClCompile Include="src\ServiceProvider\Service.cpp" />
+    <ClCompile Include="src\String\String.cpp" />
     <ClCompile Include="src\WaveMath\Matrix3x3\Matrix3x3.cpp" />
     <ClCompile Include="src\WaveMath\Matrix4x4\Matrix4x4.cpp" />
     <ClCompile Include="src\WaveMath\Quaternion\Quaternion.cpp" />
@@ -157,8 +219,11 @@
     <ClCompile Include="src\WaveMath\WaveMath\WaveMath.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Collection\Dictionary.h" />
+    <ClInclude Include="src\Collection\Vector.h" />
     <ClInclude Include="src\CollisionSystem\Octree\Octree.h" />
     <ClInclude Include="src\CollisionSystem\Octree\OctreeNode\OctreeNode.h" />
+    <ClInclude Include="src\Concepts.h" />
     <ClInclude Include="src\EventSystem\Action.h" />
     <ClInclude Include="src\EventSystem\Delegate.h" />
     <ClInclude Include="src\EventSystem\Event.h" />
@@ -166,11 +231,16 @@
     <ClInclude Include="src\EventSystem\Func.h" />
     <ClInclude Include="src\EventSystem\Subscriber.h" />
     <ClInclude Include="src\Export.h" />
+    <ClInclude Include="src\Memory\Memory.h" />
     <ClInclude Include="src\MultiThreading\Parallel\Parallel.h" />
     <ClInclude Include="src\Random\Random.h" />
     <ClInclude Include="src\ServiceProvider\Service.h" />
     <ClInclude Include="src\ServiceProvider\ServiceProvider.h" />
+    <ClInclude Include="src\Memory\SmartPointers\SharedPointer\SharedPointer.h" />
+    <ClInclude Include="src\Memory\SmartPointers\WeakPointer\WeakPointer.h" />
     <ClInclude Include="src\Singleton\Singleton.h" />
+    <ClInclude Include="src\Memory\SmartPointers\UniquePointer\UniquePointer.h" />
+    <ClInclude Include="src\String\StringBuilder.h" />
     <ClInclude Include="src\WaveMath\Matrix3x3\Matrix3x3.h" />
     <ClInclude Include="src\WaveMath\Matrix4x4\Matrix4x4.h" />
     <ClInclude Include="src\WaveMath\Quaternion\Quaternion.h" />
@@ -178,11 +248,16 @@
     <ClInclude Include="src\WaveMath\Vector3\Vector3.h" />
     <ClInclude Include="src\WaveMath\Vector4\Vector4.h" />
     <ClInclude Include="src\WaveMath\WaveMath\WaveMath.h" />
+    <ClInclude Include="src\String\String.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
+    <None Include="src\Memory\Memory.tpp" />
     <None Include="src\ServiceProvider\ServiceProvider.tpp" />
+    <None Include="src\Memory\SmartPointers\SharedPointer\SharedPointer.tpp" />
+    <None Include="src\Memory\SmartPointers\WeakPointer\WeakPointer.tpp" />
     <None Include="src\Singleton\Singleton.tpp" />
+    <None Include="src\Memory\SmartPointers\UniquePointer\UniquePointer.tpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
