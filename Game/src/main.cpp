@@ -1,6 +1,5 @@
 #include "Engine/Engine.h"
 #include "Engine/WaveManager.h"
-#include "ECS/WObject/WObject.h"
 #include "Engine/TestingBehaviour.h"
 #include "ECS/WaveObject/WaveObject.h"
 
@@ -13,7 +12,6 @@ protected:
 	void Init() override
 	{
 		WaveObject::Create<TanakaWaveBehaviour>();
-		WObject::FindByType<Camera>();
 	}
 };
 
